@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPTERBANK FOREVER | CB99</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Cinzel:wght@700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #2b1d38;
+            background-image: 
+                linear-gradient(180deg, 
+                    rgba(45, 27, 68, 0.45) 0%, 
+                    rgba(142, 76, 138, 0.35) 45%, 
+                    rgba(227, 134, 165, 0.35) 75%, 
+                    rgba(28, 16, 42, 0.72) 100%),
+                url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85');
+            background-size: cover;
+            background-position: center bottom;
+            background-attachment: fixed;
+            color: #fff;
+            font-family: 'Courier Prime', -apple-system, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 45%, rgba(255, 192, 224, 0.2) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 42px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #3a1f4d;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-family: 'Cinzel', serif;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-text h1 {
+            font-size: 17px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2.5px;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(38, 16, 54, 0.5);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: rgba(255, 232, 245, 0.85);
+            margin-top: 2px;
+        }
+
+        nav {
+            display: flex;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            border-radius: 30px;
+            padding: 5px;
+            box-shadow: 0 8px 25px rgba(32, 12, 46, 0.2);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            padding: 8px 20px;
+            border-radius: 22px;
+            transition: all 0.25s ease;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        nav a.active {
+            background: #fff;
+            color: #3b1d52;
+            text-shadow: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        nav a:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #ffe8f5;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .heart-icon {
+            font-size: 18px;
+            color: #ff4d6d;
+            cursor: pointer;
+            transition: transform 0.2s;
+            filter: drop-shadow(0 2px 6px rgba(255, 77, 109, 0.5));
+        }
+
+        .heart-icon:hover {
+            transform: scale(1.25);
+        }
+
+        .hero-section {
+            width: 100%;
+            height: 88vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .subtitle-top {
+            font-family: 'Courier Prime', monospace;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: #ffe4f2;
+            background: rgba(54, 26, 74, 0.55);
+            backdrop-filter: blur(4px);
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .collage-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2px;
+            padding: 10px;
+            position: relative;
+            filter: drop-shadow(0 12px 22px rgba(28, 10, 42, 0.45));
+        }
+
+        .paper-cutout {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            position: relative;
+            transform: rotate(var(--rot, 0deg)) translateY(var(--ty, 0px));
+            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: default;
+        }
+
+        .paper-cutout:hover {
+            transform: scale(1.14) rotate(0deg) translateY(-6px);
+            z-index: 20;
+        }
+
+        .p-1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 56px;
+            background: #fdfbf7;
+            color: #24182e;
+            padding: 8px 14px;
+            clip-path: polygon(3% 0%, 96% 2%, 100% 95%, 2% 98%);
+        }
+
+        .p-2 {
+            font-family: 'Special Elite', monospace;
+            font-size: 52px;
+            background: #23172b;
+            color: #fcebf4;
+            padding: 10px 13px 6px 13px;
+            clip-path: polygon(0% 4%, 98% 0%, 95% 97%, 3% 93%);
+        }
+
+        .p-3 {
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 50px;
+            background: #f3e5d0;
+            color: #3d1e4d;
+            padding: 9px 14px;
+            clip-path: polygon(2% 2%, 100% 0%, 97% 96%, 0% 100%);
+        }
+
+        .p-4 {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 52px;
+            background: #ffeaf4;
+            color: #2b1638;
+            padding: 7px 14px;
+            clip-path: polygon(4% 0%, 95% 3%, 100% 94%, 1% 97%);
+        }
+
+        .p-5 {
+            font-family: 'Courier Prime', monospace;
+            font-weight: 700;
+            font-size: 54px;
+            background: #ffffff;
+            color: #1f1426;
+            padding: 8px 13px;
+            border: 1.5px solid #2b1638;
+            clip-path: polygon(0% 2%, 97% 0%, 100% 98%, 2% 95%);
+        }
+
+        .collage-tape {
+            position: absolute;
+            width: 64px;
+            height: 18px;
+            background: rgba(255, 225, 240, 0.55);
+            backdrop-filter: blur(2px);
+            border-left: 1px dashed rgba(255,255,255,0.5);
+            border-right: 1px dashed rgba(255,255,255,0.5);
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        .subtitle-bottom {
+            font-family: 'Caveat', cursive;
+            font-size: 30px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(40, 12, 58, 0.7);
+            transform: rotate(-2deg);
+            margin-top: 8px;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 35px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #ffdce9;
+            opacity: 0.9;
+            animation: bounce-hint 2s infinite;
+        }
+
+        @keyframes bounce-hint {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+
+        .timeline-section {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px 180px 20px;
+            z-index: 5;
+        }
+
+        .red-thread-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: visible;
+        }
+
+        .red-thread-glow {
+            fill: none;
+            stroke: rgba(255, 42, 85, 0.45);
+            stroke-width: 8;
+            stroke-linecap: round;
+            filter: blur(4px);
+        }
+
+        .red-thread-line {
+            fill: none;
+            stroke: #ff2a55;
+            stroke-width: 2.8;
+            stroke-linecap: round;
+        }
+
+        .thread-row {
+            display: flex;
+            width: 100%;
+            margin-bottom: 110px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .thread-row.left {
+            justify-content: flex-start;
+            padding-left: 14%;
+        }
+
+        .thread-row.right {
+            justify-content: flex-end;
+            padding-right: 14%;
+        }
+
+        .thread-row.center {
+            justify-content: center;
+        }
+
+        .polaroid-card {
+            position: relative;
+            background: #fffdfb;
+            padding: 14px 14px 32px 14px;
+            box-shadow: 0 16px 35px rgba(24, 9, 36, 0.42), 0 4px 12px rgba(0, 0, 0, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 2px;
+            cursor: pointer;
+            transform: rotate(var(--rot, -3deg)) translateY(35px);
+            opacity: 0;
+            transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+
+        .polaroid-card.visible {
+            opacity: 1;
+            transform: rotate(var(--rot, -3deg)) translateY(0);
+            animation: gentle-sway var(--float-dur, 5.5s) ease-in-out infinite alternate;
+            animation-delay: 0.75s;
+        }
+
+        .thread-anchor {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: #ff2a55;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ff2a55;
+            z-index: 15;
+        }
+
+        .polaroid-img-wrapper {
+            width: 230px;
+            height: 275px;
+            overflow: hidden;
+            background-color: #2b1d38;
+            position: relative;
+        }
+
+        .polaroid-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .polaroid-caption {
+            font-family: 'Special Elite', 'Courier Prime', monospace;
+            font-size: 12px;
+            color: #4a3559;
+            text-align: center;
+            margin-top: 12px;
+            letter-spacing: 1px;
+        }
+
+        .polaroid-subnote {
+            font-family: 'Caveat', cursive;
+            font-size: 18px;
+            color: #8a567d;
+            text-align: center;
+            margin-top: 2px;
+        }
+
+        .polaroid-card:hover {
+            z-index: 30;
+            transform: scale(1.07) rotate(0deg) translateY(-6px) !important;
+            box-shadow: 0 24px 45px rgba(20, 6, 32, 0.6);
+            animation-play-state: paused;
+        }
+
+        @keyframes gentle-sway {
+            0% {
+                transform: rotate(var(--rot, -3deg)) translateY(0px);
+            }
+            100% {
+                transform: rotate(calc(var(--rot, -3deg) + 1.8deg)) translateY(-8px);
+            }
+        }
+
+        .thread-end-heart {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            margin-top: 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 28px;
+            color: #ffe3ee;
+            text-shadow: 0 2px 12px rgba(255, 42, 85, 0.7);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(22, 10, 34, 0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-card {
+            background: #fffdfb;
+            color: #2b1638;
+            padding: 24px 24px 32px 24px;
+            border-radius: 6px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            max-width: 90vw;
+            width: 440px;
+            text-align: center;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -38px;
+            right: 0;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .lightbox-img {
+            width: 100%;
+            max-height: 60vh;
+            object-fit: contain;
+            background: #f5f0f7;
+            border: 1px solid #eee;
+            margin-bottom: 14px;
+        }
+
+        .social-link-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #3b1d52;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .social-link-btn:hover {
+            background: #68338f;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 16px 20px; }
+            .logo-text, .header-right { display: none; }
+            .thread-row.left { padding-left: 4%; }
+            .thread-row.right { padding-right: 4%; }
+            .polaroid-img-wrapper { width: 190px; height: 230px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon">C</div>
+            <div class="logo-text">
+                <h1>CopterBank</h1>
+                <p>COPTERBANK · CB99</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#top" class="active" onclick="switchTab(this, 'canvas')">Canvas</a>
+            <a href="#" onclick="switchTab(this, 'about')">About Them</a>
+            <a href="#" onclick="switchTab(this, 'social')">Social Medias</a>
+   
+        </nav>
+
+        <div class="header-right">
+            <span class="heart-icon">♥</span>
+            <span>COPETERBANK</span>
+        </div>
+    </header>
+
+    <section class="hero-section" id="top">
+        <!-- 贴在这里 -->
+        <style>
+          .hero-danmaku-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+          }
+          .hero-danmaku-word {
+    position: absolute;
+    right: 0;
+    white-space: nowrap;
+    font-family: 'Courier Prime', monospace;
+    font-size: 25px;
+    letter-spacing: 2px;
+    color: rgba(35, 25, 45, 0.52);
+    background: none;
+    border: none;
+    padding: 0;
+    user-select: none;
+    will-change: transform;
+    animation: heroDanmakuDrift linear forwards;
+  }
+          @keyframes heroDanmakuDrift {
+            from { transform: translateX(100%); }
+            to { transform: translateX(calc(-100vw - 120%)); }
+          }
+          .collage-title { position: relative; z-index: 10; }
+        </style>
+        <div class="hero-danmaku-bg" id="heroDanmakuBg"></div>
+        <div class="subtitle-top">COPTERBANK · FOREVER</div>
+        
+        <div class="collage-title" id="collage-origin">
+            <div class="collage-tape" style="top: -6px; left: 12%; transform: rotate(-14deg);"></div>
+            <div class="collage-tape" style="bottom: -4px; right: 10%; transform: rotate(12deg);"></div>
+
+            <span class="paper-cutout p-1" style="--rot: -5deg; --ty: -2px;">C</span>
+            <span class="paper-cutout p-3" style="--rot: 4deg; --ty: 3px;">O</span>
+            <span class="paper-cutout p-2" style="--rot: -3deg; --ty: -3px;">P</span>
+            <span class="paper-cutout p-4" style="--rot: 5deg; --ty: 2px;">T</span>
+            <span class="paper-cutout p-5" style="--rot: -2deg; --ty: -2px;">E</span>
+            <span class="paper-cutout p-2" style="--rot: 3deg; --ty: 3px;">R</span>
+            <span class="paper-cutout p-1" style="--rot: -4deg; --ty: -1px;">B</span>
+            <span class="paper-cutout p-4" style="--rot: 4deg; --ty: 2px;">A</span>
+            <span class="paper-cutout p-3" style="--rot: -3deg; --ty: -3px;">N</span>
+            <span class="paper-cutout p-5" style="--rot: 3deg; --ty: 1px;">K</span>
+        </div>
+
+        <div class="subtitle-bottom">First sight misread, fate wrote the rest ✨</div>
+
+        <div class="scroll-hint">
+            <span>SCROLL TO FOLLOW THE RED THREAD</span>
+            <span>↓</span>
+        </div>
+    </section>
+
+    <section class="timeline-section" id="timeline">
+        <svg class="red-thread-svg" id="redThreadSvg">
+            <path class="red-thread-glow" id="threadGlowPath" d=""></path>
+            <path class="red-thread-line" id="threadMainPath" d=""></path>
+        </svg>
+
+        <!-- 以后换照片只需要修改下面每一张的 <img src="你的照片路径"> 即可，弹窗会自动同步显示这张图！ -->
+
+        
+        <div class="thread-row left">
+            <div class="polaroid-card" style="--rot: -4deg; --float-dur: 5.2s;" onclick="openPhoto(this, '2026 ', '他们原本不认识，Copter 对 Bank 的全部印象，只是母亲看电视时随口的一句“他是 Bank Artit”。试镜那天他才知道搭档是 Bank——一个起身问好，一个面无表情，一个以为被打量，一个心里慌着怕被误会看不起。他们本已打算各走各的路，甚至觉得演艺生涯到此为止，可命运没问他们准备好没有，只是伸手，把他们牵到了一起。')">
+                <div class="thread-anchor"></div>
+                <div class="polaroid-img-wrapper"><img src="./image/a366fac9a193cf8a3925d568e33d8113.jpg"></div>
+                <div class="polaroid-caption">2026</div>
+                <div class="polaroid-subnote">第一次见面</div>
+            </div>
+        </div>
+
+
+        <div class="thread-row right">
+            <div class="polaroid-card" style="--rot: 5deg; --float-dur: 5.8s;" onclick="openPhoto(this, '2026 / 06', '从试镜间里的两个人，到被一起介绍为 Tailai Entertainment 的新演员，他们的关系第一次有了官方名字。那不再只是一次搭档，而是同门、同路、同一个起点。名字被并排放在一起的那一刻，命运从私人的偶遇，走进了公众的视线。')">
+                <div class="thread-anchor"></div>
+                <div class="polaroid-img-wrapper"><img src="./image/20b0a906d66f7919b248e3e598118af1.jpg"></div>
+                <div class="polaroid-caption">2026 / 06</div>
+                <div class="polaroid-subnote">以 Tailai 演员身份共同亮相</div>
+            </div>
+        </div>
+
+
+        <div class="thread-row left">
+            <div class="polaroid-card" style="--rot: -3deg; --float-dur: 6.1s;" onclick="openPhoto(this, '2026 / 07', '陌生退场，Yok 与 Ing 上场。他们真正进入同一部戏的拍摄，以角色的身份并肩。此前的紧张和误会，被镜头一点点覆盖；从这一刻起，他们不只是认识彼此，而是要一起把一段故事演给所有人看。')">
+                <div class="thread-anchor"></div>
+                <div class="polaroid-img-wrapper"><img src="./image/1.jpg"></div>
+                <div class="polaroid-caption">2026 / 07</div>
+                <div class="polaroid-subnote">《Fool in Love》开机</div>
+            </div>
+        </div>
+
+      
+        <div class="thread-row right">
+            <div class="polaroid-card" style="--rot: 4deg; --float-dur: 5.4s;" onclick="openPhoto(this, '08 / 20', '一个多月的密集拍摄走到终点。Bank 为角色减重，Copter 为角色增重，两个人在镜头前把彼此交了出去。杀青不是结束，而是把这段共同完成的东西交到时间手里，等待被看见。')">
+                <div class="thread-anchor"></div>
+                <div class="polaroid-img-wrapper"><img src="./image/2.jpg"></div>
+                <div class="polaroid-caption">08 / 20</div>
+                <div class="polaroid-subnote">杀青</div>
+            </div>
+        </div>
+
+     
+        <div class="thread-row left">
+            <div class="polaroid-card" style="--rot: -5deg; --float-dur: 5.9s;" onclick="openPhoto(this, '09 / 14', 'Tailai 在曼谷为他们举办 CopterBank 1st Birthday Fan Meeting: C&B – Cherished Bond，把 Copter 的 9 月 11 日和 Bank 的 9 月 23 日合在一起庆祝。两个生日，并成一个名字。剧集还没开播，COPTERBANK 已经被正式打在台面上，像是命运提前盖下的章，也是他们第一次以彼此的名字，站在同一群人的目光里。')">
+                <div class="thread-anchor"></div>
+                <div class="polaroid-img-wrapper"><img src="./image/3.jpg" alt="photo 5"></div>
+                <div class="polaroid-caption">09 / 14</div>
+                <div class="polaroid-subnote">第一场双人生日见面会</div>
+            </div>
+        </div>
+
+        
+        <div class="thread-row right">
+            <div class="polaroid-card" style="--rot: 3deg; --float-dur: 6.3s;" onclick="openPhoto(this, '10 / 8', '剧集在 iQIYI 上线，同一天的首映活动上，两人合唱了 OST《Until You》。从试镜时连招呼都打不对的两个人，到站在台上一起唱一首属于 Ing 和 Yok 的歌。那首歌里唱的是戏里的人，可站在灯下的，是曾经互不认识的 Copter 和 Bank。角色走向了观众，而他们也从彼此生命里的陌生人，走到了同一束光里，再也没有退回去。')">
+                <div class="thread-anchor"></div>
+                <div class="polaroid-img-wrapper"><img src="./image/4.jpg"></div>
+                <div class="polaroid-caption">10 / 8</div>
+                <div class="polaroid-subnote">《Fool in Love》首播 + 首映礼</div>
+            </div>
+        </div>
+
+      
+        <div class="thread-row left">
+            <div class="polaroid-card" style="--rot: -4deg; --float-dur: 5.5s;" onclick="openPhoto(this, '11 / 06', '线下点名活动上，Copter 被现场的人海感动到哭，埋进 Bank 的肩里；Bank 忍着没哭。那个曾经“面无表情”的人，成了他情绪塌下来时最稳的依靠。有些关系不是靠说出来的，是在一个人快要撑不住的时候，另一个人刚好没有躲开。那一刻，Bank 的肩膀接住的，不只是 Copter 的眼泪，是那个曾经在试镜间里被他“盯着”的陌生人，终于把全部的信任放了下来。')">
+                <div class="thread-anchor"></div>
+                <div class="polaroid-img-wrapper"><img src="./image/1040g3k032781s3bkn0005n5t8o2lkqq9t3mm7kg!nd_dft_wlteh_webp_3.webp"></div>
+                <div class="polaroid-caption">11 / 06</div>
+                <div class="polaroid-subnote">Copter 落泪</div>
+            </div>
+        </div>
+
+       
+        <div class="thread-row right">
+            <div class="polaroid-card" style="--rot: 5deg; --float-dur: 5.7s;" onclick="openPhoto(this, '12 / 04', '两人登上《SuperELLE 欣漾》一月刊封面，开售一小时销售额突破 287 万，三十余小时突破 500 万。这是他们在中国的第一个双人封面，也是人气从泰国向外溢出的信号。从曼谷试镜间里那句“他真的做得到吗”，到被千里之外的人看见，他们的名字不再只属于一座城市，而是被更远的地方轻轻念了出来，念成了同一个名字。')">
+                <div class="thread-anchor"></div>
+                <div class="polaroid-img-wrapper"><img src="./image/5.jpg"></div>
+                <div class="polaroid-caption">12 / 04</div>
+                <div class="polaroid-subnote">中国杂志双人首封</div>
+            </div>
+        </div>
+
+        
+        <div class="thread-row left">
+            <div class="polaroid-card" style="--rot: -3deg; --float-dur: 6.0s;" onclick="openPhoto(this, '12 / 06', '第一次一起飞到中国澳门，在百老汇舞台见面。从曼谷试镜间里的两个陌生人，到海外舞台上的 CopterBank，距离不是一句“命运”就跨过去的，是他们一步一步走出来的。那天的舞台，是这段关系第一次离开原点，落在更远的地方。台上的两个人还是他们，只是灯光更亮了，台下的人更多了，而他们身边，还是彼此。')">
+                <div class="thread-anchor"></div>
+                <div class="polaroid-img-wrapper"><img src="./image/1040g008328f60rhkn8605p6n14qghtlckbu94pg!nd_dft_wlteh_webp_3.webp"></div>
+                <div class="polaroid-caption">12 / 06</div>
+                <div class="polaroid-subnote">澳门粉丝见面会</div>
+            </div>
+        </div>
+
+        <!-- 照片 10 -->
+        <div class="thread-row center">
+            <div class="polaroid-card" style="--rot: 2deg; --float-dur: 5.6s;" onclick="openPhoto(this, '12 / 13', '20 集走到终点。Yok 和 Ing 的故事在这一天收束，而 Copter 和 Bank 的故事，从试镜那天 Bank 心里那句“他真的做得到吗”，走到了所有人都看见的答案。剧终不是句号，是 COPTERBANK 这个名字终于被记住。而最初那一眼里的误会，谁也没有说破，却已经被时间温柔地解开了，解成了今天谁都舍不得散场的样子。属于 CopterBank 的故事还在继续')">
+                <div class="thread-anchor"></div>
+                <div class="polaroid-img-wrapper"><img src="./image/1040g3k8328nkohn32m1g5phu3o0gu0kno3pjnko!nd_dft_wlteh_webp_3.webp"></div>
+                <div class="polaroid-caption">12 / 13</div>
+                <div class="polaroid-subnote">To be continued ♥</div>
+            </div>
+        </div>
+
+        <div class="thread-end-heart">♥ CopterBank Forever ♥</div>
+    </section>
+
+    <!-- 照片大图弹窗 -->
+    <div class="modal-overlay" id="photoModal" onclick="closeAllModals()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeAllModals()">&times;</span>
+            <img class="lightbox-img" id="lb-img" src="" alt="large view">
+            <div style="font-size: 12px; color: #8c6ba3; margin-bottom: 4px;" id="lb-date"></div>
+            <div style="font-size: 15px; font-weight: bold;" id="lb-text"></div>
+        </div>
+    </div>
+
+    <!-- About Them 弹窗 -->
+    <div class="modal-overlay" id="aboutModal" onclick="closeAllModals()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeAllModals()">&times;</span>
+            <h2 style="font-family: 'Cinzel', serif; margin-bottom: 12px;">ABOUT COPTERBANK</h2>
+            <p style="font-size: 13px; line-height: 1.75; color: #4a3559; text-align: left;">
+                <b>Copter Nuntapong</b> & <b>Bank Artit</b><br>
+                Copter，本名 Nuntapong Wongsakulyong，1999年9月11日出生，截至2026年12月27岁，身高192厘米。他是泰国人，毕业于泰国艺术大学考古学院人类学系，家中排行最小，有两个哥哥。2023年，他通过剧集《La Pluie》正式出道，在剧中饰演 Lomfon；2026年加入 Tailai Entertainment，随后遇到了《Fool in Love》。他的代表作目前是《La Pluie》和《Fool in Love》，社交账号为 Instagram @copterntp、X @copterntp_。他的来路不算长，出道第三部作品就站到了 CopterBank 的起点上。
+
+                Bank，本名 Artit Tangwiboonpanit，1990年9月23日出生，截至2026年12月36岁，身高180厘米，出生于泰国叻丕府。他毕业于兰实大学大众传播专业，辅修导演，是家中唯一的儿子，有两个姐姐和一个妹妹。2009年，他参加选秀《The Idol Project 1》进入十强；2012年以电影《畸变》出道，同年出演三台剧集《影子姐妹2012》。他曾签约泰国三台（2012—2014）与七台，2022年底成为自由演员，2026年加入 Tailai Entertainment。他的代表作包括《畸变》《立方体》《情困枷锁》《嫉妒的密码》《诅咒之歌》《换身遇爱》以及《Fool in Love》。在遇到 Copter 之前，他已经在主流电视台的剧集里走了很多年。
+
+<br><br>
+                ✨ <b>Keywords:</b> Fool in Love · Copterbank · CB99
+            </p>
+        </div>
+    </div>
+
+    <!-- Social Medias 弹窗 -->
+    <div class="modal-overlay" id="socialModal" onclick="closeAllModals()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeAllModals()">&times;</span>
+            <h2 style="font-family: 'Cinzel', serif; margin-bottom: 12px;">SOCIAL MEDIAS</h2>
+            <p style="font-size: 12px; color: #6e5282; margin-bottom: 14px;">Follow Copter & Bank</p>
+            <a href="https://www.instagram.com/copterntp/" target="_blank" class="social-link-btn">Instagram · @copterntp (Copter)</a>
+            <a href="https://www.instagram.com/thesunisbank/" target="_blank" class="social-link-btn">Instagram · @thesunisbank (Bank)</a>
+            <a href="https://x.com/Copterntp" target="_blank" class="social-link-btn">X (Twitter) · @Copterntp</a>
+            <a href="https://x.com/TheSunIsBank" target="_blank" class="social-link-btn">X (Twitter) · @TheSunIsBank</a>
+        </div>
+    </div>
+
+    <script>
+        function drawRedThread() {
+            const timeline = document.getElementById('timeline');
+            const anchors = document.querySelectorAll('.thread-anchor');
+            const mainPath = document.getElementById('threadMainPath');
+            const glowPath = document.getElementById('threadGlowPath');
+
+            if (!timeline || anchors.length === 0) return;
+
+            const containerRect = timeline.getBoundingClientRect();
+            const points = [];
+
+            points.push({
+                x: containerRect.width / 2,
+                y: -60
+            });
+
+            anchors.forEach(anchor => {
+                const rect = anchor.getBoundingClientRect();
+                points.push({
+                    x: rect.left - containerRect.left + rect.width / 2,
+                    y: rect.top - containerRect.top + rect.height / 2
+                });
+            });
+
+            const lastPt = points[points.length - 1];
+            points.push({
+                x: containerRect.width / 2,
+                y: lastPt.y + 390
+            });
+
+            let d = `M ${points[0].x} ${points[0].y}`;
+            for (let i = 0; i < points.length - 1; i++) {
+                const p1 = points[i];
+                const p2 = points[i + 1];
+                const midY = (p1.y + p2.y) / 2;
+                d += ` C ${p1.x} ${midY}, ${p2.x} ${midY}, ${p2.x} ${p2.y}`;
+            }
+
+            mainPath.setAttribute('d', d);
+            glowPath.setAttribute('d', d);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.polaroid-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        window.addEventListener('load', () => {
+            drawRedThread();
+            setTimeout(drawRedThread, 300);
+        });
+        window.addEventListener('resize', drawRedThread);
+
+        // 自动读取当前点击卡片里的 img.src，彻底解决弹窗图不同步的问题
+        function openPhoto(cardElement, date, text) {
+            const clickedImg = cardElement.querySelector('img');
+            document.getElementById('lb-img').src = clickedImg ? clickedImg.src : '';
+            document.getElementById('lb-date').textContent = date;
+            document.getElementById('lb-text').textContent = text;
+            document.getElementById('photoModal').classList.add('active');
+        }
+
+        function switchTab(el, tab) {
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            el.classList.add('active');
+            closeAllModals();
+            if (tab === 'about') {
+                document.getElementById('aboutModal').classList.add('active');
+            } else if (tab === 'social') {
+                document.getElementById('socialModal').classList.add('active');
+            }
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeAllModals();
+        });
+    </script>
+  
+  <style>
+  .end-note-area {
+    width: 100%;
+    padding: 20px 20px 100px 20px;
+    display: flex;
+    justify-content: center;
+  }
+  .end-note-box {
+    width: 220px;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .end-note-label {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #fff;
+  }
+  .end-note-form {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .end-note-box.open .end-note-form { display: flex; }
+  .end-note-input {
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.2);
+    color: #fff;
+    outline: none;
+    text-align: center;
+  }
+  .end-note-btn {
+    align-self: center;
+    padding: 4px 14px;
+    font-size: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+  .end-note-tip {
+    display: none;
+    font-size: 11px;
+    color: #ffe8f5;
+    margin-top: 6px;
+  }
+</style>
+
+<div class="end-note-area">
+  <div class="end-note-box" id="endNoteBox" onclick="openEndNoteBox(event)">
+    <div class="end-note-label">请留言</div>
+    <div class="end-note-form" onclick="event.stopPropagation()">
+      <input type="text" class="end-note-input" id="endNoteInput" placeholder="写下一句话..." maxlength="40">
+      <button type="button" class="end-note-btn" id="endNoteSubmit">发送</button>
+    </div>
+    <div class="end-note-tip" id="endNoteTip">已发送</div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const heroBg = document.getElementById('heroDanmakuBg');
+    const noteBox = document.getElementById('endNoteBox');
+    const noteInput = document.getElementById('endNoteInput');
+    const noteSubmit = document.getElementById('endNoteSubmit');
+    const noteTip = document.getElementById('endNoteTip');
+
+    const defaultWords = ['CB99', 'Fool in Love', '豹豹猫猫好幸福！', '顾得咖喱啊', '期待二搭！', '姐狗锁死！', '跟我回曼谷', '简哥你说清楚', '好想再去一次澳门', '皮卡巴拉', 'Phi Bank', 'N Copter', '我爱你们！'];
+    let words = JSON.parse(localStorage.getItem('cb_hero_bg_words')) || defaultWords;
+
+    function spawnWord(text) {
+      if (!heroBg || !text) return;
+      const span = document.createElement('span');
+      span.className = 'hero-danmaku-word';
+      span.textContent = text;
+      span.style.top = (Math.floor(Math.random() * 34) + 33) + '%';
+      span.style.animationDuration = (Math.random() * 7 + 14).toFixed(1) + 's';
+      heroBg.appendChild(span);
+      span.addEventListener('animationend', () => span.remove());
+    }
+
+    window.openEndNoteBox = function (e) {
+      if (e) e.stopPropagation();
+      noteBox.classList.add('open');
+      noteInput.focus();
+    };
+
+    function sendNote() {
+      const val = noteInput.value.trim();
+      if (!val) return;
+      words.push(val);
+      if (words.length > 30) words.shift();
+      localStorage.setItem('cb_hero_bg_words', JSON.stringify(words));
+      spawnWord(val);
+      noteInput.value = '';
+      noteTip.style.display = 'block';
+      setTimeout(() => { noteTip.style.display = 'none'; }, 2200);
+    }
+
+    if (noteSubmit) noteSubmit.addEventListener('click', sendNote);
+    if (noteInput) {
+      noteInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') sendNote();
+      });
+    }
+
+    let i = 0;
+    spawnWord(words[0]);
+    setInterval(() => {
+      if (words.length > 0 && document.visibilityState === 'visible') {
+        spawnWord(words[i % words.length]);
+        i++;
+      }
+    }, 4200);
+  })();
+</script>
+</body>
+</html>
