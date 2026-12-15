@@ -532,7 +532,7 @@
             <a href="#top" class="active" onclick="switchTab(this, 'canvas')">Canvas</a>
             <a href="#" onclick="switchTab(this, 'about')">About Them</a>
             <a href="#" onclick="switchTab(this, 'social')">Social Medias</a>
-   
+            <a href="./test.html">Mini Test</a>
         </nav>
 
         <div class="header-right">
@@ -572,24 +572,28 @@
           }
           .collage-title { position: relative; z-index: 10; }
         </style>
-        <div class="hero-danmaku-bg" id="heroDanmakuBg"></div>
+
+
+      
+     <div class="hero-danmaku-bg" id="heroDanmakuBg"></div>
         <div class="subtitle-top">COPTERBANK · FOREVER</div>
         
         <div class="collage-title" id="collage-origin">
             <div class="collage-tape" style="top: -6px; left: 12%; transform: rotate(-14deg);"></div>
             <div class="collage-tape" style="bottom: -4px; right: 10%; transform: rotate(12deg);"></div>
-
-            <span class="paper-cutout p-1" style="--rot: -5deg; --ty: -2px;">C</span>
+            
+            <span class="paper-cutout p-1 sound-letter" src="./audio/Pbank.mp3" style="--rot: -5deg; --ty: -2px;">C</span>
             <span class="paper-cutout p-3" style="--rot: 4deg; --ty: 3px;">O</span>
             <span class="paper-cutout p-2" style="--rot: -3deg; --ty: -3px;">P</span>
             <span class="paper-cutout p-4" style="--rot: 5deg; --ty: 2px;">T</span>
             <span class="paper-cutout p-5" style="--rot: -2deg; --ty: -2px;">E</span>
             <span class="paper-cutout p-2" style="--rot: 3deg; --ty: 3px;">R</span>
-            <span class="paper-cutout p-1" style="--rot: -4deg; --ty: -1px;">B</span>
+            <span class="paper-cutout p-1 sound-letter" src="./audio/Nong copter.mp3" style="--rot: -4deg; --ty: -1px;">B</span>
             <span class="paper-cutout p-4" style="--rot: 4deg; --ty: 2px;">A</span>
             <span class="paper-cutout p-3" style="--rot: -3deg; --ty: -3px;">N</span>
             <span class="paper-cutout p-5" style="--rot: 3deg; --ty: 1px;">K</span>
         </div>
+
 
         <div class="subtitle-bottom">First sight misread, fate wrote the rest ✨</div>
 
@@ -965,6 +969,28 @@
       }
     }, 4200);
   })();
+
+const hoverAudio = new Audio();
+let lastPlayedSrc = '';
+let lastPlayTime = 0;
+
+document.querySelectorAll('.sound-letter').forEach(letter => {
+    letter.addEventListener('mouseenter', () => {
+        const soundSrc = letter.getAttribute('src');
+        if (!soundSrc) return;
+
+        const now = Date.now();
+        if (soundSrc === lastPlayedSrc && now - lastPlayTime < 250) return;
+
+        hoverAudio.pause();
+        hoverAudio.src = soundSrc;
+        hoverAudio.currentTime = 0;
+        hoverAudio.play().catch(() => {});
+
+        lastPlayedSrc = soundSrc;
+        lastPlayTime = now;
+    });
+});
 </script>
 </body>
 </html>

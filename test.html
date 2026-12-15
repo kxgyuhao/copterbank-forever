@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINITEST | COPTERBANK FOREVER · CB99</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Cinzel:wght@700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Courier Prime', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: #fff;
+            /* 芭提雅粉紫日落海滩渐变背景，与主站保持一致 */
+            background: linear-gradient(160deg, #2b124c 0%, #522b5b 28%, #854f6c 55%, #dfb6b2 82%, #fbe4d8 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 柔和星光与海风噪点氛围层 */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 18% 22%, rgba(255, 166, 201, 0.28), transparent 42%),
+                radial-gradient(circle at 82% 75%, rgba(138, 79, 255, 0.25), transparent 45%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 顶部导航栏 */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 32px;
+            background: rgba(34, 14, 54, 0.32);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff85b3, #8f5fe8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 18px;
+            box-shadow: 0 4px 14px rgba(255, 133, 179, 0.45);
+        }
+
+        .logo-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 17px;
+            letter-spacing: 1px;
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            opacity: 0.82;
+            letter-spacing: 1.5px;
+        }
+
+        nav {
+            display: flex;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            border-radius: 30px;
+            padding: 5px;
+            box-shadow: 0 8px 25px rgba(32, 12, 46, 0.2);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            padding: 8px 20px;
+            border-radius: 22px;
+            transition: all 0.25s ease;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        nav a.active {
+            background: #fff;
+            color: #3b1d52;
+            text-shadow: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        nav a:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* 右上角实时计分牌 */
+        .score-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.24);
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(12px);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 20px rgba(43, 18, 76, 0.28);
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .score-badge.pop {
+            transform: scale(1.12);
+            background: rgba(255, 133, 179, 0.55);
+        }
+
+        .score-badge .heart {
+            color: #ff6b9d;
+            font-size: 16px;
+        }
+
+        /* 主游戏容器 */
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 980px;
+            margin: 34px auto 60px;
+            padding: 0 20px;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .quiz-header .tag {
+            display: inline-block;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            margin-bottom: 10px;
+        }
+
+        .quiz-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 30px;
+            letter-spacing: 1.5px;
+            text-shadow: 0 4px 16px rgba(43, 18, 76, 0.35);
+        }
+
+        /* 进度条 */
+        .progress-wrap {
+            max-width: 680px;
+            margin: 14px auto 0;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 6px;
+            opacity: 0.92;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 3%;
+            background: linear-gradient(90deg, #ff85b3, #ffd1dc);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* 题目主卡片：左拍立得照片 + 右选择题区 */
+        .quiz-card {
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            gap: 28px;
+            background: rgba(43, 18, 76, 0.36);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            border-radius: 26px;
+            padding: 28px;
+            box-shadow: 0 20px 50px rgba(24, 8, 42, 0.35);
+            align-items: center;
+        }
+
+        /* 专属拍立得相框 */
+        .polaroid-box {
+            background: #fffaf7;
+            color: #3b1d52;
+            padding: 14px 14px 20px;
+            border-radius: 6px;
+            box-shadow: 0 14px 30px rgba(20, 6, 36, 0.35);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .polaroid-box:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        /* 顶部和纸胶带 */
+        .polaroid-box::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 92px;
+            height: 22px;
+            background: rgba(255, 158, 194, 0.72);
+            border-left: 2px dashed rgba(255, 255, 255, 0.5);
+            border-right: 2px dashed rgba(255, 255, 255, 0.5);
+        }
+
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            background: linear-gradient(135deg, #f3d1dc, #d9c2f0);
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 当你还没放对应照片时的温柔占位提示 */
+        .photo-placeholder {
+            padding: 18px;
+            text-align: center;
+            color: #5b3275;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .photo-placeholder strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 6px;
+            color: #3b1d52;
+        }
+
+        .polaroid-caption {
+            margin-top: 12px;
+            text-align: center;
+            font-family: 'Caveat', "PingFang SC", cursive;
+            font-size: 20px;
+            font-weight: 700;
+            color: #4a2366;
+        }
+
+        /* 右侧问题与选项 */
+        .question-area {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .q-category {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 133, 179, 0.28);
+            border: 1px solid rgba(255, 182, 211, 0.5);
+            color: #ffe4ef;
+        }
+
+        .q-title {
+            font-size: 19px;
+            line-height: 1.55;
+            font-weight: 700;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 13px 18px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 255, 255, 0.32);
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14.5px;
+            line-height: 1.45;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.26);
+            transform: translateX(4px);
+            border-color: #ffd1dc;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .opt-letter {
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* 选对 & 选错状态 */
+        .option-btn.correct {
+            background: rgba(72, 199, 142, 0.42);
+            border-color: #7ef2b8;
+            box-shadow: 0 0 18px rgba(126, 242, 184, 0.35);
+        }
+
+        .option-btn.correct .opt-letter {
+            background: #48c78e;
+            color: #153b29;
+        }
+
+        .option-btn.wrong {
+            background: rgba(255, 92, 124, 0.42);
+            border-color: #ff9eb2;
+        }
+
+        .option-btn.wrong .opt-letter {
+            background: #ff5c7c;
+            color: #fff;
+        }
+
+        /* 答题后的趣味解析盒子 */
+        .feedback-box {
+            display: none;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.16);
+            border-left: 4px solid #ff9ec2;
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #fff5f9;
+        }
+
+        .feedback-box.show {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .next-btn {
+            display: none;
+            align-self: flex-end;
+            padding: 11px 26px;
+            border-radius: 999px;
+            border: none;
+            background: #fff;
+            color: #3b1d52;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(28, 10, 48, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .next-btn.show {
+            display: inline-block;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(28, 10, 48, 0.4);
+        }
+
+        /* 最终成绩单卡片 */
+        .result-card {
+            display: none;
+            text-align: center;
+            background: rgba(43, 18, 76, 0.42);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.38);
+            border-radius: 28px;
+            padding: 44px 30px;
+            box-shadow: 0 22px 55px rgba(24, 8, 42, 0.4);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .result-card.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .result-label {
+            font-size: 12px;
+            letter-spacing: 3px;
+            opacity: 0.85;
+            margin-bottom: 10px;
+        }
+
+        .final-score {
+            font-family: 'Cinzel', serif;
+            font-size: 56px;
+            font-weight: 900;
+            color: #ffd1dc;
+            text-shadow: 0 6px 24px rgba(255, 133, 179, 0.55);
+            margin: 8px 0 14px;
+        }
+
+        .result-rank {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 999px;
+            background: rgba(255, 133, 179, 0.32);
+            border: 1px solid rgba(255, 209, 220, 0.6);
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .result-desc {
+            font-size: 15px;
+            line-height: 1.7;
+            opacity: 0.95;
+            margin-bottom: 28px;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #3b1d52;
+            border: none;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 780px) {
+            header {
+                flex-wrap: wrap;
+                gap: 12px;
+                padding: 14px 18px;
+            }
+            .quiz-card {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .polaroid-box {
+                max-width: 260px;
+                margin: 0 auto;
+            }
+            .final-score {
+                font-size: 44px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="./index.html" class="logo-area">
+            <div class="logo-icon">C</div>
+            <div class="logo-text">
+                <h1>CopterBank</h1>
+                <p>COPTERBANK · CB99</p>
+            </div>
+        </a>
+
+        <nav>
+            <a href="./index.html">Canvas</a>
+            <a href="./index.html#about">About Them</a>
+            <a href="./index.html#social">Social Medias</a>
+            <a href="./minitest.html" class="active">minitest</a>
+        </nav>
+
+        <!-- 右上角实时计分 -->
+        <div class="score-badge" id="scoreBadge">
+            <span class="heart">♥</span>
+            <span>SCORE: <span id="liveScore">0</span> / 100</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="quiz-header" id="quizHeader">
+            <div class="tag">COPTERBANL · CB99 MINI CHALLENGE</div>
+            <h2>HOW WELL DO YOU KNOW COPTERBANK?</h2>
+            <div class="progress-wrap">
+                <div class="progress-meta">
+                    <span id="questionCounter">QUESTION 1 / 35</span>
+                    <span>共 35 题 · 满分 100 分</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 答题卡片 -->
+        <section class="quiz-card" id="quizCard">
+            <!-- 左侧：每题专属拍立得照片 -->
+            <div class="polaroid-box">
+                <div class="photo-frame" id="photoFrame">
+                    <!-- 图片由 JS 动态加载；若未放置对应图片则自动显示温柔占位卡 -->
+                </div>
+                <div class="polaroid-caption" id="photoCaption">CB99 Memory #01</div>
+            </div>
+
+            <!-- 右侧：题目与选项 -->
+            <div class="question-area">
+                <span class="q-category" id="qCategory">冷知识档案</span>
+                <div class="q-title" id="qTitle">题目加载中...</div>
+                <div class="options-list" id="optionsList"></div>
+                <div class="feedback-box" id="feedbackBox"></div>
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">下一题 →</button>
+            </div>
+        </section>
+
+        <!-- 最终得分结算页 -->
+        <section class="result-card" id="resultCard">
+            <div class="result-label">FINAL SCORE · CB99 ARCHIVE</div>
+            <div class="final-score" id="finalScoreDisplay">0 / 100</div>
+            <div class="result-rank" id="resultRank">Pattaya 见习海风观察员</div>
+            <p class="result-desc" id="resultDesc"></p>
+            <div class="result-actions">
+                <button class="btn-primary" onclick="restartQuiz()">再玩一次 ↻</button>
+                <a href="./index.html" class="btn-secondary">回到主页</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* =====================================================================
+           35 道 CopterBank 专属题库（答对加分，35 题全对满分为 100 / 100）
+           【换照片指南】：把你的 35 张照片放进同一文件夹，命名为 q1.jpg ~ q35.jpg，
+           或者直接把下面每道题里的 img: "./q1.jpg" 改成你自己的图片文件名即可！
+           ===================================================================== */
+        const questions = [
+            {
+                category: "基本信息 · 出生与年龄",
+                question: "关于两人的出生年份与年龄差，以下哪一项是正确的？",
+                options: [
+                    "Bank 是 1990 年生，Copter 是 1999 年生，两人相差 9 岁",
+                    "Bank 是 1992 年生，Copter 是 1999 年生，两人相差 7 岁",
+                    "Bank 是 1990 年生，Copter 是 1997 年生，两人相差 7 岁",
+                    "Bank 是 1991 年生，Copter 是 1999 年生，两人相差 8 岁"
+                ],
+                answer: 0,
+                img: "./q1.jpg",
+                caption: "年龄差太美味啦！",
+                explain: "答对啦！Bank 是 1990 年生，Copter 是 1999 年生，两人相差 9 岁，剧里剧外经常呈现出“年下男和年上哥的互相拿捏”。"
+            },
+            {
+                category: "基本信息 · 性格密码",
+                question: "在 CopterBank 的 MBTI 对照里，两人的性格类型分别是怎样的组合？",
+                options: [
+                    "Copter 是 ENFP，Bank 是 ISTJ",
+                    "Copter 是 INTJ，Bank 是 ESFP",
+                    "Copter 是 INFP，Bank 是 INTP",
+                    "两人都是 INTP"
+                ],
+                answer: 2,
+                img: "./q2.jpg", 
+                caption: "灵魂共振",
+                explain: "Copter 是 INFP，Bank 是 INTP，两人在性格类型上是“一静一动”的互补组合。"
+            },
+            {
+                category: "人物档案 · 爱称图鉴",
+                question: "除了中文爱称“直升机”之外，粉丝还常叫 Copter 哪两个动物外号？",
+                options: [
+                    "萨摩耶 和 小熊猫",
+                    "椰子狗 和 卡皮巴拉",
+                    "布偶猫 和 小仓鼠",
+                    "金毛犬 和 小海獭"
+                ],
+                answer: 1,
+                img: "./q3.jpg",
+                caption: "顾得咖喱啊",
+                explain: "“椰子狗”和“卡皮巴拉”都是 Copter 的经典萌系外号，情绪稳定又爱撒娇！"
+            },
+            {
+                category: "信仰现场 · 曼联与答案之书",
+                question: "Copter 在个人直播里拿《答案之书》问“曼联 5 年内能夺冠吗”，书里翻出的扎心答案是？",
+                options: [
+                    "DON'T WASTE YOUR TIME",
+                    "LET IT GO",
+                    "NEVER",
+                    "IT WILL REMAIN UNPREDICTABLE"
+                ],
+                answer: 2,
+                img: "./q4.jpg",
+                caption: "《答案之书》暴击现场",
+                explain: "书里直接翻出了大大的 NEVER！而问下一场对利物浦能赢吗，书答 don't waste your time，笑翻全场。"
+            },
+            {
+                category: "信仰现场 · 答案之书双标",
+                question: "当 Copter 拿《答案之书》问“我刚才要做什么来着”时，翻出的答案是什么，他对此态度如何？",
+                options: [
+                    "书答 NEVER，他气得把书合上",
+                    "书答 DON'T WASTE YOUR TIME，他当场认栽",
+                    "书答 IT WILL REMAIN UNPREDICTABLE，他继续追问",
+                    "书答 LET IT GO，他立刻宣布“这本书太好了，必须随身带着”"
+                ],
+                answer: 3,
+                img: "./q5.jpg",
+                caption: "对曼联的热爱是真的",
+                explain: "对曼联的答案拒不接受，对“随它去（LET IT GO）”的答案欣然采纳，双标得理直气壮！"
+            },
+            {
+                category: "生活偏好 · 美食雷达",
+                question: "Bank 曾经自称“连吃一个月也不会腻”的本命美食是什么？",
+                options: [
+                    "打抛牛肉加不熟的煎蛋",
+                    "泰式凉拌木瓜丝拌臭鱼",
+                    "辣味薯片配涮涮锅猪肉片",
+                    "芒果糯米饭配泰式奶茶"
+                ],
+                answer: 1,
+                img: "./q6.jpg",
+                caption: "Bank 对美食的执念",
+                explain: "Bank 最爱泰式凉拌木瓜丝拌臭鱼，自称连吃一个月都不腻；打抛牛肉加半熟煎蛋则是 Copter 的最爱！"
+            },
+            {
+                category: "直球名场面 · 生日禁忌",
+                question: "Bank 在连线中放话“生日礼物什么都收，除了曼联球衣，给了就烧掉”，紧接着他问了 Copter 一句什么？",
+                options: [
+                    "“那你今年打算送我什么？”",
+                    "“你可以全程照顾我吗？我现在没有车开，我的车在修呢。”",
+                    "“曼联这赛季到底排第几？”",
+                    "“我们明天去吃船面吧？”"
+                ],
+                answer: 1,
+                img: "./q7.jpg",
+                caption: "“太好嗑了”",
+                explain: "名场面再现！Bank 紧接着问“你可以全程照顾我吗？”，结果 Copter 呆萌回了一句“哦哦好的，但我能先睡一觉吗？”，留下长久的沉默。"
+            },
+            {
+                category: "身高差 · 经典评论",
+                question: "关于两人的同框身高差，粉丝圈流传最广的一句神评论是？",
+                options: [
+                    "Bank 要踮脚才能亲到 Copter，而且 Copter 当时都还没站直",
+                    "Copter 每次同框都要故意弯腰迁就镜头",
+                    "两人穿同款鞋时身高其实一模一样",
+                    "Bank 靠鞋垫赢回了十厘米"
+                ],
+                answer: 0,
+                img: "./q8.jpg",
+                caption: "最萌身高差名场面",
+                explain: "“Bank 要踮脚才能亲到 Copter，而且 Copter 当时都还没站直”堪称 CB99 身高差最经典的认证！"
+            },
+            {
+                category: "身高与体型 · 扎心自测",
+                question: "Bank 曾公开“扎心”地量过尺寸，他说自己的哪一部分比 Copter 长/宽，唯独哪一项输了？",
+                options: [
+                    "手臂比 Copter 长，只是肩膀比 Copter 窄",
+                    "腰围比 Copter 细，只是手掌比 Copter 小",
+                     "肩膀比 Copter 宽，背也比 Copter 长，“只是腿比 Copter 短”",
+                    "脖颈比 Copter 长，只是脚码比 Copter 大"
+                ],
+                answer: 2,
+                img: "./q9.jpg",
+                caption: "“CB99”",
+                explain: "Bank 自己量尺寸吐槽：肩膀比 Copter 宽、背也比 Copter 长，“只是腿比 Copter 短”。"
+            },
+            {
+                category: "默契测试 · 厨房翻车",
+                question: "在“测试彼此了解度”的问答里，问到“煮米饭水放几指节”，两人分别回答了什么？",
+                options: [
+                    "Copter 答“一指节”，Bank 答“两指半”",
+                    "Copter 答“两指半”，Bank 答“一指节”",
+                    "两人都默契地回答“一指节”",
+                    "Copter 答“三指节”，Bank 答“看心情”"
+                ],
+                answer: 0,
+                img: "./q10.jpg",
+                caption: "日式软烂米饭现场",
+                explain: "Copter 答一指节，Bank 答两指半，被吐槽“米饭煮出来会很烂”后，Copter 还努力挽尊说是“日式米嘛”。"
+            },
+            {
+                category: "默契测试 · 音乐与口头禅",
+                question: "在彼此了解度问答中，Copter 猜 Bank 喜欢什么音乐，Bank 吓了一跳后自己补了一句喜欢什么？",
+                options: [
+                    "摇滚乐 → 爵士乐",
+                    "金属乐 → 古典乐",
+                    "说唱 → 乡村音乐",
+                    "电子乐 → 民谣"
+                ],
+                answer: 1,
+                img: "./q11.jpg",
+                caption: "“听点小曲儿生活美滋滋”",
+                explain: "Copter 猜 Bank 喜欢“金属乐”，Bank 惊得连问“谁？吓我一跳”，随后自己补了一句“Bank 哥应该是古典乐吧”。"
+            },
+            {
+                category: "片场日常 · 合十求饶",
+                question: "在片场，Copter 频繁向 Bank 做“合十恳求手势”是为了什么？",
+                options: [
+                    "求 Bank 帮他背台词",
+                    "求 Bank 别再说笑话了，好让他专心干活",
+                    "求 Bank 请全剧组喝冰美式",
+                    "求 Bank 陪他一起去抓虫子"
+                ],
+                answer: 1,
+                img: "./q12.jpg",
+                caption: "片场日常",
+                explain: "Bank 在片场太爱讲笑话制造快乐与混乱，连工作人员都忍不住喊：“Bank 哥，求你了，行行好吧！我还想早点回家呢！”"
+            },
+            {
+                category: "学术背景 · 隐藏技能",
+                question: "Copter 大学毕业于泰国艺术大学考古学院的哪一个专业？",
+                options: [
+                    "戏剧表演系",
+                    "人类学系",
+                    "视觉传达设计系",
+                    "音乐演奏系"
+                ],
+                answer: 1,
+                img: "./q13.jpg",
+                caption: "你们猜",
+                explain: "Copter 毕业于泰国艺术大学考古学院人类学系，专门学习“怎样走进一群陌生人的生活，弄懂他们为什么那样想、那样做”。"
+            },
+            {
+                category: "直播口头禅 · 逗号用法",
+                question: "粉丝调侃 Copter 看信和直播时把哪两个词当“逗号”用，在 2026 年 12 月 6 日澳门见面会上甚至喊了数十次？",
+                options: [
+                    "“P’Bank”",
+                    "“退钱”",
+                    "“真的吗”",
+                    "“好困呀”"
+                ],
+                answer: 0,
+                img: "./q14.jpg",
+                caption: "好萌啊",
+                explain: "连 Bank 本人都忍不住追问：“你为什么一直叫 P’Bank，昨天你一整天都在叫。” 澳门见面会上更是带动全场一起喊！"
+            },
+            {
+                category: "直播名场面 · 卡麦与扣 1",
+                question: "一次直播中 Bank 让粉丝扣 1 想看 Copter 做搞笑动作，满屏“1”让 Copter 连连求饶，最后他用什么借口遁走？",
+                options: [
+                    "“网络卡顿断线了”",
+                    "“要睡觉了”，结果被 Bank 当场拆穿“你明明在刷手机”",
+                    "“肚子疼要去洗手间”",
+                    "“外卖到了我去拿一下”"
+                ],
+                answer: 1,
+                img: "./q15.jpg",
+                caption: "“借口",
+                explain: "Copter 想借口“要睡觉了”溜走，结果被 Bank 当场拆穿“你明明在刷手机”，笑果十足！"
+            },
+            {
+                category: "直播辩论 · 谁更黏人",
+                question: "在“谁更黏人”的直播辩论最后，Bank 承认了自己怎样的互动习惯？",
+                options: [
+                    "“我其实最喜欢一个人安静待着，从不主动”",
+                    "“每次我安安静静待着，他就会跑过来……我确实喜欢逗他，故意招惹他。”",
+                    "“我每天都会提前列好黏人清单”",
+                    "“其实是 Copter 每天逼着我黏他的”"
+                ],
+                answer: 1,
+                img: "./q16.jpg",
+                caption: "“好幸福啊”",
+                explain: "年下男靠“惹事”刷存在感，年上哥靠“接住”完成纵容，Bank 坦白自己就是喜欢逗他、故意招惹他。"
+            },
+            {
+                category: "直播名场面 · 嘴瓢与补刀",
+                question: "直播中 Bank 嘴瓢喊错名字，Copter 当场纠正并笑到不行，Bank 反过来吐槽 Copter 什么？",
+                options: [
+                    "“结局本来就定好了，干嘛那么心虚慌张。”",
+                    "“有本事你来主持这一段！”",
+                    "“笑得这么大声是想扣工资吗？”",
+                    "“你刚才那句台词也念错了！”"
+                ],
+                answer: 0,
+                img: "./q17.jpg",
+                caption: "直播名场面",
+                explain: "Bank 反吐槽“结局本来就定好了，干嘛那么心虚慌张”，后来 Bank 认真解读“烧饼”梗时，Copter 也在旁边持续补刀。"
+            },
+            {
+                category: "滑雪计划",
+                question: "在 SuperELLE 采访里，Bank 说下次想约 Copter 去滑单板，他的真实目的是？",
+                options: [
+                    "想亲自手把手教 Copter 滑高级道",
+                    "因为 Copter 胆子小，Bank 想站在一旁好好看他摔得脸朝下",
+                    "想去雪场拍一组复古胶片写真",
+                    "想和 Copter 比赛谁滑得更快"
+                ],
+                answer: 1,
+                img: "./q18.jpg",
+                caption: "年上哥哥",
+                explain: "Bank 自己超爱单板滑雪，但提到带 Copter 去时，坏心眼地表示就想站在旁边看他摔跤的样子。"
+            },
+            {
+                category: "角色理解 · 深海色彩",
+                question: "Copter 用“蓝色”形容角色，说“表面平静，底下藏着说不清的东西”时，Bank 在旁边补了一句什么？",
+                options: [
+                    "“像芭提雅的晚霞一样。”",
+                    "“像深海一样。”",
+                    "“像暴风雨前的天空。”",
+                    "“像蓝莓气泡水。”"
+                ],
+                answer: 1,
+                img: "./q19.jpg",
+                caption: "“温馨”",
+                explain: "Copter 说蓝色表面平静、底下藏着东西，Bank 立刻接上“像深海一样”，两人的角色理解默契十足。"
+            },
+            {
+                category: "生活细节 · 私下亲近",
+                question: "一次采访聊到“会不会吵架”时，Bank 没有说客套话，而是直接爆料两人刚才因为什么吵架？",
+                options: [
+                    "因为打任天堂游戏输了",
+                    "因为“船面”",
+                    "因为谁去拿水喝",
+                    "因为空调温度调几度"
+                ],
+                answer: 1,
+                img: "./q20.jpg",
+                caption: "床头吵架床尾和",
+                explain: "“刚才因为船面吵架”让粉丝瞬间嗑到了两人私下亲近到会为生活琐事拌嘴的真实感！"
+            },
+            {
+                category: "年少往事 · 音乐与运动",
+                question: "Bank 高中时不仅受教练邀请加入了校篮球队，还在学校行进乐队里演奏过什么乐器？",
+                options: [
+                    "小军鼓",
+                    "萨克斯",
+                    "电吉他",
+                    "大提琴"
+                ],
+                answer: 0,
+                img: "./q21.jpg",
+                caption: "P‘Bank 的音乐生涯",
+                explain: "Bank 高中时是校篮球队成员，还会在行进乐队里打小军鼓，当时甚至想过以后要从事音乐。"
+            },
+            {
+                category: "治愈时刻 · 河边对话",
+                question: "两人都害怕虫子。在河边等 Bank 做功德时，害怕的 Copter 问“哥你什么都不怕吗”，Bank 是怎么回答的？",
+                options: [
+                    "“其实我也怕，只是忍着没说。”",
+                    "“没什么好怕的啊，我们又没做错什么，为什么要害怕呢？”",
+                    "“有虫子我帮你赶走就是了。”",
+                    "“闭上眼睛深呼吸就不怕了。”"
+                ],
+                answer: 1,
+                img: "./q22.jpg",
+                caption: "“真的吗”",
+                explain: "Bank 总是能用最笃定的话接住敏感的 Copter：“没什么好怕的啊，我们又没做错什么，为什么要害怕呢？”"
+            },
+            {
+                category: "幕后故事 · 案头功课",
+                question: "Bank 接演《Fool in Love》时几岁？他除了读原著，还特意去哪个平台看了很多同人图来捕捉角色眼神？",
+                options: [
+                    "32 岁 · Instagram",
+                    "36 岁 · 小红书",
+                    "34 岁 · X (Twitter)",
+                    "30 岁 · TikTok"
+                ],
+                answer: 1,
+                img: "./q23.jpg",
+                caption: "比不过你们这群腐女",
+                explain: "Bank 36 岁接下《Fool in Love》，不仅细读原著，还专门去小红书看不同画手的同人图来研究角色眼神细节。"
+            },
+            {
+                category: "幕后故事 · 演戏心态",
+                question: "Bank 谈到接《Fool in Love》时的心态，以及被问到“跨界”时的回答是？",
+                options: [
+                    "以为这是演员生涯的“最后阶段”，面对“跨界”回答：“归根结底，这都是演戏嘛”",
+                    "觉得自己还很年轻，面对“跨界”回答：“我只想专注唱歌”",
+                    "一开始完全没读过原著，面对“跨界”回答：“全靠临场发挥”",
+                    "以为只是客串一集，面对“跨界”回答：“以后再也不拍戏了”"
+                ],
+                answer: 0,
+                img: "./q24.jpg",
+                caption: "“Bank”",
+                explain: "当时 36 岁的 Bank 以为这可能是演员生涯的“最后阶段”，看到剧本觉得角色很有意思才去试镜；面对“跨界”则淡定表示“归根结底，这都是演戏嘛”。"
+            },
+            {
+                category: "直播修罗场 · 抓包现场",
+                question: "一次直播中 Copter 打电话给 Anton 找遗落的充电线，Bank 追问“你真的很爱 Tailai 对吧”，Copter 毫无防备地回了什么？",
+                options: [
+                    "“没有没有，我只是去拿线！”",
+                    "“最爱～”",
+                    "“哥你别多想！”",
+                    "“一般般吧～”"
+                ],
+                answer: 1,
+                img: "./q25.jpg",
+                caption: "是什么呢”",
+                explain: "面对 Bank“你为什么不回家”般的灵魂追问，Copter 脱口而出软乎乎的“最爱～”，节目效果拉满。"
+            },
+            {
+                category: "撒娇名场面 · 退朝吧",
+                question: "Bank 在连线里吐槽 Copter 剧里剧外“整部剧都是嘤嘤嘤，叫得像狗一样”，Copter 是怎么撒娇回应的？",
+                options: [
+                    "“本宝只是想叫你名字而已……”",
+                    "“那我以后再也不叫了！”",
+                    "“明明是哥先逗我的！”",
+                    "“导演让我这么演的！”"
+                ],
+                answer: 0,
+                img: "./q26.jpg",
+                caption: "“爱撒娇的男人好命”",
+                explain: "“本宝只是想叫你名字而已……” 一出口，瞬间把吐槽现场变成了大型撒娇现场！"
+            },
+            {
+                category: "共同爱好",
+                question: "两人私下共同喜欢的休闲活动是什么，且常约的美食项目是哪两样？",
+                options: [
+                    "打任天堂游戏和找好吃的；常约火锅和烧烤",
+                    "拼乐高和看恐怖片；常约日料和甜品",
+                    "打羽毛球和逛博物馆；常约西餐和咖啡",
+                    "露营钓鱼和桌游；常约海鲜和泰式炒河粉"
+                ],
+                answer: 0,
+                img: "./q27.jpg",
+                caption: "爱好",
+                explain: "打任天堂游戏 + 找好吃的（尤其是火锅和烧烤）是两人最常约的快乐项目！"
+            },
+            {
+                category: "双向奔赴 · 最想说的话",
+                question: "在活动中被问到“最想对 Copter 说的话”时，Bank 给出的三个字答案（也是 Copter 夸他的优点之一）是什么？",
+                options: [
+                    "“别熬夜”",
+                    "“不认输”",
+                    "“放轻松”",
+                    "“向前看”"
+                ],
+                answer: 1,
+                img: "./q28.jpg",
+                caption: "“夸夸”",
+                explain: "经历了 15 年沉淀与从头开始的 Bank，把最重的三个字“不认输”送给了 Copter，也成了 CB99 共同的注脚。"
+            },
+            {
+                category: "角色与首告 · 选角时刻",
+                question: "Copter 确定角色后第一个告诉的人是谁？为什么之前谁都没说？",
+                options: [
+                    "第一个告诉妈妈，因为怕选不上",
+                    "第一个告诉爸爸，因为怕选不上，他谁都没说",
+                    "第一个告诉 Bank，因为想第一时间分享",
+                    "第一个告诉经纪人，因为要签合同"
+                ],
+                answer: 1,
+                img: "./q29.jpg",
+                caption: "成功拿下",
+                explain: "因为怕选不上，Copter 之前谁都没说，确定角色后第一个告诉了爸爸。"
+            },
+            {
+                category: "舞台与情绪 · 线下点名",
+                question: "在 2026 年 11 月 6 日的线下点名活动上，发生了什么让人动容的一幕？",
+                options: [
+                    "Copter 被现场人海感动到哭，直接埋进 Bank 的肩里，Bank 忍着没哭",
+                    "Bank 现场吹起了小军鼓，Copter 在旁边伴舞",
+                    "两人在舞台上跳了一支完整的现代舞",
+                    "Copter 在台上当场宣布退役踢足球"
+                ],
+                answer: 0,
+                img: "./q30.jpg",
+                caption: "感动",
+                explain: "那个试镜时“面无表情”的人，成了 Copter 情绪塌下来时可以靠住的那一边。"
+            },
+            {
+                category: "家庭与成长 · 背后的故事",
+                question: "关于 Bank 的家庭背景与成长细节，以下哪一项是正确的？",
+                options: [
+                    "他是家中唯一的男孩，有两个姐姐和一个妹妹，家庭共六口人",
+                    "他是家中唯一的孩子，从小在曼谷市中心长大",
+                    "他原本想学医，是妈妈送他去参加选秀",
+                    "他有三个弟弟和一个妹妹"
+                ],
+                answer: 0,
+                img: "./q31.jpg",
+                caption: "家",
+                explain: "Bank 是家中唯一的男孩，有两个姐姐和一个妹妹，家庭共六口人；妈妈曾出钱支持他参加 The Idol Project 选秀。"
+            },
+            {
+                category: "表演起点 · 第一课与猫咪",
+                question: "Bank 2012 年主演电影《畸变》时，导演朗斯·尼美毕达教他留意什么；而 Copter 养了多只猫，包括以下哪些名字？",
+                options: [
+                    "留意“呼吸”；Copter 的猫包括 Neno、Honey、Lucky、Milo 等",
+                    "留意“脚步声”；Copter 的猫只有一只叫 Oreo",
+                    "留意“眨眼频率”；Copter 只养狗不养猫",
+                    "留意“语速”；Copter 的猫都叫 Bank"
+                ],
+                answer: 0,
+                img: "./q32.jpg",
+                caption: "小猫咪",
+                explain: "导演教 Bank 留意高兴、愤怒、悲伤时呼吸的变化；Copter 则养了 Neno、Honey、Lucky、Milo、Saku、Kati、Kuga 等多只猫。"
+            },
+            {
+                category: "撒娇与互动 · 踢桌子拉长音",
+                question: "玩积木时 Copter 踢桌子，然后拉长音叫“P’Bank～”，粉丝将这种互动解读为？",
+                options: [
+                    "带着“退行性撒娇”色彩，享受被年长的人关注和“欺负”",
+                    "因为积木搭倒了而真正生气",
+                    "在给 Bank 演示舞蹈动作",
+                    "在提醒 Bank 录屏时间到了"
+                ],
+                answer: 0,
+                img: "./q33.jpg",
+                caption: "P’Bank真的把持得住吗？”",
+                explain: "粉丝解读 Copter 在私下非常依赖这种“被逗弄”的互动，享受被年长的人关注和“欺负”。"
+            },
+            {
+                category: "直播严厉时刻 ",
+                question: "一次直播/连线里，Bank 对 Copter 说了很重的话，点出了怎样的对比？",
+                options: [
+                    "自己等了 15 年才等到这个机遇，Copter 轻易就遇到了却不放在心上，Copter 当场道歉",
+                    "自己只等了 15 天就拿到主角，嫌 Copter 准备太慢",
+                    "自己 15 岁就出道，嫌 Copter 演戏太严肃",
+                    "两人一起等了 15 年才拍第一支广告"
+                ],
+                answer: 0,
+                img: "./q34.jpg",
+                caption: "不多说",
+                explain: "Bank 32 岁离开电视台、一切从头开始，那句“等了 15 年”背后藏着他对这次机会极其深沉的珍惜。"
+            },
+            {
+                category: "综艺梗与成长 · 互相映照",
+                question: "下列关于 Copter 成长与两人综艺梗的说法，哪一项符合资料？",
+                options: [
+                    "Copter 说自己三年最大成长是“变得自信了”，而看 Bank 第一眼看到的就是“很自信、很帅、很有魅力”；两人还有“互选室友又反悔”的名场面",
+                    "Copter 说自己三年最大成长是“再也不怕虫子了”；两人从未在综艺里选过室友",
+                    "Copter 喜欢踢足球，拍摄《Fool in Love》期间每天都在踢球",
+                    "Bank 磕掉过两颗门牙并戴着显眼的假牙"
+                ],
+                answer: 0,
+                img: "./q35.jpg",
+                caption: "CopterBank久久",
+                explain: "Copter 在 Bank 身上看到了自己努力成为的“自信”，两人还有“互选室友又反悔”等超多鲜活名场面！全部 35 题完成啦～"
+            }
+        ];
+
+        let currentIndex = 0;
+        let correctCount = 0;
+        let score = 0;
+        let answered = false;
+
+        const liveScoreEl = document.getElementById('liveScore');
+        const scoreBadgeEl = document.getElementById('scoreBadge');
+        const questionCounterEl = document.getElementById('questionCounter');
+        const progressFillEl = document.getElementById('progressFill');
+        const photoFrameEl = document.getElementById('photoFrame');
+        const photoCaptionEl = document.getElementById('photoCaption');
+        const qCategoryEl = document.getElementById('qCategory');
+        const qTitleEl = document.getElementById('qTitle');
+        const optionsListEl = document.getElementById('optionsList');
+        const feedbackBoxEl = document.getElementById('feedbackBox');
+        const nextBtnEl = document.getElementById('nextBtn');
+
+        function calcScore(rights) {
+            if (rights === questions.length) return 100;
+            return Math.round((rights / questions.length) * 100);
+        }
+
+        function renderQuestion() {
+            answered = false;
+            const q = questions[currentIndex];
+
+            // 更新进度
+            questionCounterEl.textContent = `QUESTION ${currentIndex + 1} / ${questions.length}`;
+            progressFillEl.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+
+            // 更新拍立得照片（如果图片还没放进文件夹，显示友好占位提示）
+            photoFrameEl.innerHTML = "";
+            const img = document.createElement('img');
+            img.src = q.img;
+            img.alt = q.caption;
+            img.onerror = function () {
+                photoFrameEl.innerHTML = `
+                    <div class="photo-placeholder">
+                        <strong>📷 第 ${currentIndex + 1} 题专属照片位</strong>
+                        将照片命名为 <b>${q.img.replace('./', '')}</b><br>
+                        放入同文件夹即可自动显示
+                    </div>
+                `;
+            };
+            photoFrameEl.appendChild(img);
+            photoCaptionEl.textContent = q.caption;
+
+            // 更新题干与选项
+            qCategoryEl.textContent = q.category;
+            qTitleEl.textContent = `${currentIndex + 1}. ${q.question}`;
+            optionsListEl.innerHTML = "";
+
+            const letters = ["A", "B", "C", "D"];
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${optText}</span>`;
+                btn.onclick = () => selectOption(idx, btn);
+                optionsListEl.appendChild(btn);
+            });
+
+            // 重置反馈与按钮
+            feedbackBoxEl.className = 'feedback-box';
+            feedbackBoxEl.textContent = '';
+            nextBtnEl.className = 'next-btn';
+            nextBtnEl.textContent = currentIndex === questions.length - 1 ? '查看最终成绩 ✨' : '下一题 →';
+        }
+
+        function selectOption(selectedIdx, clickedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentIndex];
+            const allBtns = optionsListEl.querySelectorAll('.option-btn');
+
+            allBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.answer) {
+                    btn.classList.add('correct');
+                }
+            });
+
+            if (selectedIdx === q.answer) {
+                const prevScore = score;
+                correctCount += 1;
+                score = calcScore(correctCount);
+                const gained = score - prevScore;
+
+                liveScoreEl.textContent = score;
+                scoreBadgeEl.classList.remove('pop');
+                void scoreBadgeEl.offsetWidth;
+                scoreBadgeEl.classList.add('pop');
+                feedbackBoxEl.innerHTML = `<strong>✔ +${gained} 分！</strong> ${q.explain}`;
+            } else {
+                clickedBtn.classList.add('wrong');
+                feedbackBoxEl.innerHTML = `<strong>✘ 差一点点！</strong> ${q.explain}`;
+            }
+
+            feedbackBoxEl.classList.add('show');
+            nextBtnEl.classList.add('show');
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quizHeader').style.display = 'none';
+            document.getElementById('quizCard').style.display = 'none';
+
+            const resultCard = document.getElementById('resultCard');
+            const finalScoreDisplay = document.getElementById('finalScoreDisplay');
+            const resultRank = document.getElementById('resultRank');
+            const resultDesc = document.getElementById('resultDesc');
+
+            finalScoreDisplay.textContent = `${score} / 100`;
+
+            if (score >= 90) {
+                resultRank.textContent = "👑 CB99 殿堂级首席考据家";
+                resultDesc.textContent = "连《答案之书》的扎心台词、煮米饭几指节到 15 年的心路历程都倒背如流！你就是站在芭提雅日落海边见证他们每一次“不认输”的满级同担！";
+            } else if (score >= 70) {
+                resultRank.textContent = "✨ 芭提雅海风资深观察员";
+                resultDesc.textContent = "无论是片场合十求饶还是“P’Bank 逗号文学”都难不倒你，已经把两人的名场面和温柔细节狠狠拿捏啦！";
+            } else if (score >= 45) {
+                resultRank.textContent = "🌊 日落海滩心动见习生";
+                resultDesc.textContent = "答对了一大半！已经掌握了核心糖点与笑料，再去重温几遍直播切片就能冲击满分啦～";
+            } else {
+                resultRank.textContent = "🐚 初登芭提雅的浪漫旅人";
+                resultDesc.textContent = "没关系，这正是入坑考古的最好开始！点击下方再玩一次，把这些可可爱爱的冷热知识统统收入囊中吧！";
+            }
+
+            resultCard.classList.add('show');
+        }
+
+        function restartQuiz() {
+            currentIndex = 0;
+            correctCount = 0;
+            score = 0;
+            liveScoreEl.textContent = "0";
+            document.getElementById('resultCard').classList.remove('show');
+            document.getElementById('quizHeader').style.display = 'block';
+            document.getElementById('quizCard').style.display = 'grid';
+            renderQuestion();
+        }
+
+        // 初始化第一题
+        renderQuestion();
+    </script>
+</body>
+</html>
